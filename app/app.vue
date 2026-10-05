@@ -18,7 +18,7 @@ count.value = 20;
 </template>
 
 <style>
-  body {
+  /* body {
     background-color: #020420;
     font-family: 'Roboto', sans-serif;
     color: #fff;
@@ -31,5 +31,5 @@ count.value = 20;
   h5,
   h6 {
     color: #00dc82
-  }
+  } */
 </style>
