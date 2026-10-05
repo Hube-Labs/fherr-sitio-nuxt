@@ -2,11 +2,10 @@
 // throw new Error('Error in products page');
 
 throw createError({
-  status: 404,
-  statusText: 'Page Not Found',
+  status: 500,
+  statusText: 'Product Page Not Found',
   data: {
     myCustomField: true,
-    myOtherCustomField: 'Hello world',
   },
 })
 
