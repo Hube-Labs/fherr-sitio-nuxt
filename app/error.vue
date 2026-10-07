@@ -21,7 +21,7 @@
           <div class="error-stack">
             <p><strong>Mensaje:</strong> {{ error.message }}</p>
             <p><strong>Status:</strong> {{ status }}</p>
-            <p v-if="error.url"><strong>URL:</strong> {{ error.url }}</p>
+            <p v-if="(error as any)?.url"><strong>URL:</strong> {{ (error as any).url }}</p>
             <pre v-if="error.stack">{{ error.stack }}</pre>
           </div>
         </div>
