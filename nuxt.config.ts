@@ -5,6 +5,13 @@ export default defineNuxtConfig({
 
   css: ["~/assets/css/main.css"],
 
+  app: {
+    head: {
+      title: "Mi sitio",
+      meta: [{ name: "description", content: "My amazing site." }],
+    },
+  },
+
   modules: ["@nuxt/eslint", "@nuxt/fonts", "@nuxt/icon", "@nuxt/image"],
 
   // SPA - Single Page Application
