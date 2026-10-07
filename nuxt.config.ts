@@ -20,4 +20,14 @@ export default defineNuxtConfig({
   //   preset: "static",
   //   static: true,
   // },
+
+  // Prerendering
+  nitro: {
+    prerender: {
+      routes: ["/", "/about", "/products", "/pricing", "/contact"],
+      ignore: ["/dashboard", "/dashboard/**"],
+      //Habilitar el crawling para descubrir enlaces automáticamente
+      crawlLinks: true,
+    },
+  },
 });
