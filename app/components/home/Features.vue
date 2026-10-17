@@ -49,24 +49,26 @@ const cards = ref([
 </script>
 
 <template>
-  <UPageSection
-    title="Services"
-    description="Services we provide to help you build and scale your applications with Nuxt UI."
-    headline="Services"
-  />
+  <div>
+    <UPageSection
+      title="Services"
+      description="Services we provide to help you build and scale your applications with Nuxt UI."
+      headline="Services"
+    />
 
-  <UPageGrid>
-    <UPageCard v-for="(card, index) in cards" :key="index" v-bind="card">
-      <UColorModeImage
-        v-if="card.image"
-        :light="`${card.image.path}-light.svg`"
-        :dark="`${card.image.path}-dark.svg`"
-        :width="card.image.width"
-        :height="card.image.height"
-        :alt="card.title"
-        loading="lazy"
-        class="w-full"
-      />
-    </UPageCard>
-  </UPageGrid>
+    <UPageGrid>
+      <UPageCard v-for="(card, index) in cards" :key="index" v-bind="card">
+        <UColorModeImage
+          v-if="card.image"
+          :light="`${card.image.path}-light.svg`"
+          :dark="`${card.image.path}-dark.svg`"
+          :width="card.image.width"
+          :height="card.image.height"
+          :alt="card.title"
+          loading="lazy"
+          class="w-full"
+        />
+      </UPageCard>
+    </UPageGrid>
+  </div>
 </template>

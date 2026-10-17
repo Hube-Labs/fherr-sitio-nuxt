@@ -146,34 +146,37 @@ const testimonials = ref([
 </script>
 
 <template>
-  <UPageSection
-    title="What our users say"
-    description="NuxtHub is trusted by developers and companies around the world."
-    headline="Testimonials"
-  />
-
-  <UPageColumns>
-    <UPageCard
-      variant="solid"
-      to="https://cloudflare.com"
-      icon="i-logos-cloudflare-icon"
-      title="Cloudflare's Workers LaunchPad"
-      description="NuxtHub is part of the Cloudflare's Workers Launchpad Cohort to make sure you get a first-class experience on top of Cloudflare's network."
-      :ui="{ leadingIcon: 'size-10' }"
+  <div>
+    <UPageSection
+      title="What our users say"
+      description="NuxtHub is trusted by developers and companies around the world."
+      headline="Testimonials"
     />
 
-    <UPageCard
-      v-for="(testimonial, index) in testimonials"
-      :key="index"
-      variant="subtle"
-      :description="testimonial.quote"
-      :ui="{
-        description: 'before:content-[open-quote] after:content-[close-quote]',
-      }"
-    >
-      <template #footer>
-        <UUser v-bind="testimonial.user" size="xl" />
-      </template>
-    </UPageCard>
-  </UPageColumns>
+    <UPageColumns>
+      <UPageCard
+        variant="solid"
+        to="https://cloudflare.com"
+        icon="i-logos-cloudflare-icon"
+        title="Cloudflare's Workers LaunchPad"
+        description="NuxtHub is part of the Cloudflare's Workers Launchpad Cohort to make sure you get a first-class experience on top of Cloudflare's network."
+        :ui="{ leadingIcon: 'size-10' }"
+      />
+
+      <UPageCard
+        v-for="(testimonial, index) in testimonials"
+        :key="index"
+        variant="subtle"
+        :description="testimonial.quote"
+        :ui="{
+          description:
+            'before:content-[open-quote] after:content-[close-quote]',
+        }"
+      >
+        <template #footer>
+          <UUser v-bind="testimonial.user" size="xl" />
+        </template>
+      </UPageCard>
+    </UPageColumns>
+  </div>
 </template>
