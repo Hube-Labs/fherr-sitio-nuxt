@@ -8,7 +8,7 @@ export const usePaginatedProducts = async () => {
   });
 
   const limit = computed(() => {
-    const limitParam = route.query.page as string;
+    const limitParam = route.query.limit as string;
     return isNaN(+limitParam) ? 1 : +limitParam;
   });
 
