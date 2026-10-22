@@ -4,5 +4,17 @@ export const usePaginatedProducts = async () => {
 
   return {
     data, // Reactiva
+
+    products: computed(() => data.value?.products || []),
+    totalPages: computed(() => data.value?.totalPages || 0),
+    currentPage: computed(() => data.value?.currentPage || 1),
+    perPage: computed(() => data.value?.perPage || 10),
+    total: computed(() => data.value?.total || 0),
+
+    // Actions
+    error,
+    status,
+    execute,
+    pending,
   };
 };
