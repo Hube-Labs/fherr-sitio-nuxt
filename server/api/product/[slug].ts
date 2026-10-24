@@ -16,10 +16,12 @@ export default defineEventHandler(async (event) => {
       message: `Product with slug ${slug} not found`,
       data: {
         slug,
-        state: "dev",
+        state: process.env.STAGE,
       },
+
+      stack: process.env.STAGE !== "prod" ? new Error().stack : "",
     });
   }
 
-  return slug;
+  return product;
 });
