@@ -4,8 +4,12 @@ const slug = route.params.slug as string;
 
 const { product } = await useProduct(slug);
 
-const { data: productSuggestions } = await useFetch(
+const { data: productSuggestions } = useFetch(
   `/api/product/${slug}/suggestions`,
+  {
+    lazy: true,
+    server: false,
+  },
 );
 
 // Si no se encuentra el producto, mostrar error 404
