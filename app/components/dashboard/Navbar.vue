@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { user, logout } = useAuthentication();
+
 const breadcrumbItems = [
   {
     label: "Dashboard",
@@ -28,8 +30,9 @@ const userMenuItems = [
     {
       label: "Cerrar sesión",
       icon: "i-lucide-log-out",
-      click: () => {
+      onSelect: async () => {
         console.log("Logout clicked");
+        await logout();
       },
     },
   ],
