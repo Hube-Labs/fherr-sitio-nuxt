@@ -1,6 +1,4 @@
-import { email } from "zod";
-
-export const useAuthenticatiob = () => {
+export const useAuthentication = () => {
   const { loggedIn, session, user, clear, fetch } = useUserSession();
 
   const login = async (email: string, password: string) => {
