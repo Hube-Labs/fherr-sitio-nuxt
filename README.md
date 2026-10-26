@@ -17,7 +17,7 @@
    ```bash
    cp .env.example .env
    ```
-   Si no existe un `.env.example`, crea un `.env` con algo como:
+   Si no existe un `.env.template`, crea un `.env` con algo como:
    ```bash
    DATABASE_URL="postgresql://usuario:password@localhost:5432/mi_sitio?schema=public"
    ```
@@ -27,6 +27,9 @@
 1. Aplica las migraciones:
    ```bash
    pnpm prisma migrate dev
+   ```
+     ```bash
+   npx prisma migrate dev
    ```
 2. Genera el cliente Prisma:
    ```bash
