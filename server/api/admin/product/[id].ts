@@ -3,18 +3,6 @@ import prisma from "~~/lib/prisma";
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, "id") as String;
 
-  // TODO: Revisar sesion de usuario
-  //const session = await getUserSession(event);
-
-  // const hasAdminRole = session.user.roles.includes("admin");
-
-  // if (!hasAdminRole) {
-  //   throw createError({
-  //     statusCode: 401,
-  //     message: `Unauthorized`,
-  //   });
-  // }
-
   const product = await prisma.product.findUnique({
     where: {
       id: +id,
