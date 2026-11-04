@@ -30,8 +30,8 @@ export const useAdminProduct = async (id: string) => {
         //body: data,
         body: formData,
       });
-      console.log(product);
-      console.log({ hecho: true });
+      //console.log(product);
+      //console.log({ hecho: true });
 
       return product;
     } catch (error) {

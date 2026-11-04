@@ -81,9 +81,10 @@ const handleSubmit = async () => {
   newProduct.value!.tags = `${newProduct.value!.tags}`.split(",");
   //newProduct.value!.images = `${newProduct.value!.images}`.split(",");
 
-  //console.log({ newProduct: newProduct.value });
+  console.log(newProduct.value);
 
   const product = await createOrUpdate(newProduct.value);
+  console.log({ hecho: true });
 };
 
 const handleCancel = () => {
