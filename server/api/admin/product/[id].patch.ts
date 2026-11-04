@@ -1,5 +1,6 @@
 // Form Multipart
 import z from "zod";
+import prisma from "~~/lib/prisma";
 /*
 {
   data: { ...product },
@@ -8,16 +9,17 @@ import z from "zod";
 */
 
 const bodyShema = z.object({
-  slug: z.string().min(1, "Slug is required"),
-  name: z.string().min(1, "Name is required"),
-  description: z.string().min(1, "Description is required"),
-  price: z.number().min(1, "Price is required"),
-  images: z.string().min(1, "Images are required"),
-  tags: z.string().min(1, "Tags are required"),
+  slug: z.string().min(1),
+  name: z.string().min(1),
+  description: z.string().min(1),
+  price: z.number().min(0),
+  images: z.array(z.string()).min(0),
+  tags: z.array(z.string()).min(0),
 });
 
 export default defineEventHandler(async (event) => {
-  const id = getRouterParam(event, "id") as String;
+  const id = getRouterParam(event, "id") as string;
+
   const formData = await readMultipartFormData(event);
 
   if (!formData) {
@@ -41,7 +43,7 @@ export default defineEventHandler(async (event) => {
     // TODO: Leer files
   }
 
-  const body = bodyShema.safeParse(dataString);
+  const body = bodyShema.safeParse(JSON.parse(dataString));
 
   if (!body.success) {
     throw createError({
@@ -51,5 +53,26 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  return {};
+  // Confirmar que el producto existe en la base de datos
+  const product = await prisma.product.findUnique({
+    where: { id: +id },
+  });
+
+  if (!product) {
+    throw createError({
+      status: 404,
+      statusMessage: "Product not found",
+    });
+  }
+
+  const updatedProduct = await prisma.product.update({
+    where: { id: +id },
+    data: body.data,
+  });
+
+  return {
+    message: "Product updated successfully",
+    product: updatedProduct,
+    files: [],
+  };
 });

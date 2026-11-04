@@ -69,16 +69,21 @@ const checkValidations = () => {
   return true;
 };
 
-const handleSubmit = () => {
+const handleSubmit = async () => {
   const isFormValid = checkValidations();
   if (!isFormValid) {
     return;
   }
+  if (!newProduct.value) {
+    return;
+  }
 
   newProduct.value!.tags = `${newProduct.value!.tags}`.split(",");
-  newProduct.value!.images = `${newProduct.value!.images}`.split(",");
+  //newProduct.value!.images = `${newProduct.value!.images}`.split(",");
 
-  console.log({ newProduct: newProduct.value });
+  //console.log({ newProduct: newProduct.value });
+
+  const product = await createOrUpdate(newProduct.value);
 };
 
 const handleCancel = () => {
