@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { z } from "zod";
+
 const route = useRoute();
 
 // Variables
@@ -32,13 +34,64 @@ const subtitle = computed(() =>
     : "Actualiza la información del producto seleccionado.",
 );
 
+const productSchema = z.object({
+  slug: z.string().min(1, "El slug es obligatorio."),
+  name: z.string().min(1, "El nombre es obligatorio."),
+  description: z.string().min(1, "La descripción es obligatoria."),
+  price: z
+    .number()
+    .int()
+    .nonnegative("El precio debe ser un número entero no negativo."),
+  // tags: z.string().optional(),
+  // images: z.array(z.string().url("Cada imagen debe ser una URL válida.")),
+});
+
+const checkValidations = () => {
+  fieldErrors.value = {};
+
+  const result = productSchema.safeParse(newProduct.value);
+
+  if (!result.success) {
+    result.error.issues.forEach((issue) => {
+      const field = issue.path[0];
+
+      if (typeof field === "string") {
+        fieldErrors.value[field] = issue.message;
+      }
+    });
+
+    return false;
+  }
+
+  // Si quieres, aquí puedes sobreescribir newProduct con los valores parseados
+  // newProduct.value = result.data;
+
+  return true;
+};
+
 const handleSubmit = () => {
-  console.log("Submitting product:", { newProduct: newProduct.value });
+  const isFormValid = checkValidations();
+  if (!isFormValid) {
+    return;
+  }
+
+  newProduct.value!.tags = `${newProduct.value!.tags}`.split(",");
+  newProduct.value!.images = `${newProduct.value!.images}`.split(",");
+
+  console.log({ newProduct: newProduct.value });
 };
 
 const handleCancel = () => {
   navigateTo("/dashboard/products");
 };
+
+watch(
+  newProduct,
+  () => {
+    checkValidations();
+  },
+  { deep: true },
+);
 </script>
 
 <template>
