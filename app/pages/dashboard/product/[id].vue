@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { z } from "zod";
 
+const router = useRouter();
 const route = useRoute();
 const toast = useToast();
 
@@ -85,6 +86,16 @@ const handleSubmit = async () => {
 
   const product = await createOrUpdate(newProduct.value);
   //console.log({ hecho: true });
+
+  if (isCreating.value) {
+    router.replace(
+      `/dashboard/product/${product.id}?message=Producto creado correctamente`,
+    );
+    return;
+  }
+
+  // TODO: limpiar los archivos seleccionados
+
   toast.add({
     title: "Producto actualizado correctamente",
     description: `El producto "${product.name}" ha sido actualizado correctamente.`,
@@ -317,6 +328,7 @@ watch(
               placeholder="https://ejemplo.com/imagen-1.jpg"
             /> -->
             <UInput
+              v-if="!isCreating"
               type="file"
               multiple
               id="product-images"

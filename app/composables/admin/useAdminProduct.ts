@@ -13,33 +13,39 @@ export const useAdminProduct = async (id: string) => {
 
     //form-Multipart data + archivos
 
-    // if (isCreating) {
-    //   //TODO: create endpoint
-    //   const { algo } = await $fetch('', {
-    //     method: 'POST',
-    //     body: data,
-    //   });
-
-    //   return algo;
-    // }
-
-    //TODO: update endpoint
-    try {
-      const { product } = await $fetch(`/api/admin/product/${id}`, {
-        method: "PATCH",
-        //body: data,
-        body: formData,
+    if (isCreating) {
+      //TODO: create endpoint
+      const { product } = await $fetch("/api/admin/product", {
+        method: "POST",
+        body: data,
       });
-      //console.log(product);
-      //console.log({ hecho: true });
 
       return product;
-    } catch (error) {
-      throw createError({
-        status: 400,
-        message: error instanceof Error ? error.message : "Unknown error",
-      });
     }
+
+    if (!isCreating) {
+      try {
+        const { product } = await $fetch(`/api/admin/product/${id}`, {
+          method: "PATCH",
+          //body: data,
+          body: formData,
+        });
+        //console.log(product);
+        //console.log({ hecho: true });
+
+        return product;
+      } catch (error) {
+        throw createError({
+          status: 400,
+          message: error instanceof Error ? error.message : "Unknown error",
+        });
+      }
+    }
+
+    throw createError({
+      status: 501,
+      message: "Product creation or update not implemented",
+    });
   };
 
   return {
