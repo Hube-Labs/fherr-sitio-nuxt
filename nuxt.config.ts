@@ -29,12 +29,19 @@ export default defineNuxtConfig({
   // },
 
   // Prerendering
+  // nitro: {
+  //   prerender: {
+  //     routes: ["/", "/about", "/products", "/pricing", "/contact"],
+  //     ignore: ["/dashboard", "/dashboard/**"],
+  //     //Habilitar el crawling para descubrir enlaces automáticamente
+  //     crawlLinks: true,
+  //   },
+  // },
   nitro: {
     prerender: {
-      routes: ["/", "/about", "/products", "/pricing", "/contact"],
+      routes: ["/about", "/pricing", "/contact"],
       ignore: ["/dashboard", "/dashboard/**"],
-      //Habilitar el crawling para descubrir enlaces automáticamente
-      crawlLinks: true,
+      crawlLinks: false,
     },
   },
 });
