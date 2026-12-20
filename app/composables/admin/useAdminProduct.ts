@@ -7,11 +7,14 @@ export const useAdminProduct = async (id: string) => {
     const isCreating = data.id === 0;
     const formData = new FormData();
 
-    // TODO: form-Multipart data + archivos
-
     formData.append("data", JSON.stringify(data));
 
-    //form-Multipart data + archivos
+    //Si hay archivos, los agregamos al FormData
+    if (files && files.length > 0) {
+      files.forEach((file) => {
+        formData.append("files", file);
+      });
+    }
 
     if (isCreating) {
       //TODO: create endpoint
