@@ -6,6 +6,7 @@ const route = useRoute();
 const toast = useToast();
 
 const filesToUpload = ref<File[]>([]);
+const filesToUploadPreviews = ref<string[]>([]);
 
 const messageQuery = route.query.message as string;
 if (messageQuery) {
@@ -89,6 +90,7 @@ const handleSubmit = async () => {
   if (!newProduct.value) {
     return;
   }
+  isSubmitting.value = true;
 
   newProduct.value!.tags = `${newProduct.value!.tags}`.split(",");
   //newProduct.value!.images = `${newProduct.value!.images}`.split(",");
@@ -99,7 +101,7 @@ const handleSubmit = async () => {
     newProduct.value,
     filesToUpload.value.length > 0 ? filesToUpload.value : undefined,
   );
-  //console.log({ hecho: true });
+  newProduct.value = product;
 
   if (isCreating.value) {
     router.replace(
@@ -108,12 +110,14 @@ const handleSubmit = async () => {
     return;
   }
 
-  // TODO: limpiar los archivos seleccionados
+  // limpiar los archivos seleccionados
+  filesToUpload.value = [];
 
   toast.add({
     title: "Producto actualizado correctamente",
     description: `El producto "${product.name}" ha sido actualizado correctamente.`,
   });
+  isSubmitting.value = false;
 };
 
 const handleCancel = () => {
@@ -127,7 +131,18 @@ const handleFilesChanged = (event: Event) => {
   filesToUpload.value = Array.from(files);
   console.log({ files: filesToUpload.value });
 
-  //TODO: crear una vista previa del archivo a subir
+  // Crear una vista previa del archivo a subir
+  filesToUploadPreviews.value = filesToUpload.value.map((file) =>
+    URL.createObjectURL(file),
+  );
+};
+
+const removeFilePreview = (index: number) => {
+  filesToUploadPreviews.value = filesToUploadPreviews.value.filter(
+    (file, i) => i !== index,
+  );
+
+  filesToUpload.value = filesToUpload.value.filter((file, i) => i !== index);
 };
 
 watch(
@@ -339,6 +354,29 @@ watch(
                 </button>
               </div>
             </div>
+            <!-- Files to upload preview -->
+            <ClientOnly>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div
+                  v-for="(image, index) in filesToUploadPreviews"
+                  :key="image"
+                >
+                  <div class="overflow-hidden rounded-lg relative">
+                    <img
+                      :src="image"
+                      :alt="`Previsualización ${index + 1}`"
+                      class="h-20 w-full object-cover"
+                    />
+                    <UButton
+                      color="error"
+                      icon="i-lucide-x"
+                      class="absolute top-2 right-2"
+                      @click="removeFilePreview(index)"
+                    />
+                  </div>
+                </div>
+              </div>
+            </ClientOnly>
             <!-- <textarea
               id="product-images"
               v-model="newProduct.images"
@@ -352,7 +390,7 @@ watch(
               placeholder="https://ejemplo.com/imagen-1.jpg"
             /> -->
             <UInput
-              v-if="!isCreating"
+              v-if="!isCreating && !isSubmitting"
               @change="handleFilesChanged($event)"
               type="file"
               multiple
