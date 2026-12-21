@@ -39,12 +39,17 @@ export const fileUpload = async (fileBuffer: Buffer<ArrayBufferLike>) => {
       },
     );
 
-    console.log({ result: uploadResult.result });
+    const cloudinaryPublicId = uploadResult.result!.public_id;
+    console.log({
+      cloudinaryPublicId,
+      uuidFileName,
+    });
+
     if (!uploadResult.success) {
       throw new Error("File upload failed");
     }
 
-    const optimizeUrl = cloudinary.url(uuidFileName, {
+    const optimizeUrl = cloudinary.url(cloudinaryPublicId, {
       width: 600,
       height: 400,
       crop: "limit",
