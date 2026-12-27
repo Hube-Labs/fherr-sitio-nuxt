@@ -10,8 +10,13 @@ useSeoMeta({
   ogTitle: () => product.value?.name || "Producto",
   ogDescription: () => product.value?.description || "Producto",
   ogImage: () => product.value?.images?.[0] || "",
-});
 
+  // Adicionales
+  twitterCard: "summary_large_image",
+  twitterTitle: () => product.value?.name || "Producto",
+  twitterDescription: () => product.value?.description || "",
+  twitterImage: () => product.value?.images?.[0] || "",
+});
 const { data: productSuggestions } = useFetch(
   `/api/product/${slug}/suggestions`,
   {
