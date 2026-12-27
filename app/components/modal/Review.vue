@@ -2,7 +2,7 @@
 import type { User } from "#auth-utils";
 import type { ProductReview } from "@prisma/client";
 
-defineProps<{
+const props = defineProps<{
   buttonLabel: string;
   slug: string;
   user: User | null;
@@ -12,13 +12,39 @@ const emit = defineEmits<{
   (event: "review-posted", review: ProductReview): void;
 }>();
 
+const toast = useToast();
+
 const reviewText = ref("");
 const rating = ref(0);
 const userTitle = ref("");
 const isOpen = ref(false);
 
-const submitReview = () => {
-  console.log("submitReview");
+const submitReview = async () => {
+  try {
+    const review = await $fetch<ProductReview>(
+      `/api/product/${props.slug}/reviews`,
+      {
+        method: "POST",
+        body: {
+          rating: rating.value,
+          review: reviewText.value,
+          userTitle: userTitle.value,
+        },
+      },
+    );
+    emit("review-posted", review);
+    toast.add({
+      title: "Reseña enviada",
+      description: "Gracias por tu reseña.",
+    });
+  } catch (error) {
+    toast.add({
+      title: "Error al enviar la reseña",
+      description: error instanceof Error ? error.message : "Error desconocido",
+      color: "error",
+    });
+  }
+
   isOpen.value = false;
 };
 
